@@ -1,0 +1,24 @@
+---
+import PanelDiasInhabiles from "../../components/panels/PanelDiasInhabiles.astro";
+import MainLayout from "../../layouts/MainLayout.astro";
+import prisma from "../../lib/prisma";
+
+const diasInabiles = await prisma.dias_inhabiles.findMany({
+    select: {
+        id_dia_inhabil: true,
+        fecha: true,
+        descripcion: true,
+        anio: true,
+        activo: true,
+    },
+
+    orderBy: { 
+        id_dia_inhabil: 'asc' 
+    }
+})
+---
+
+<MainLayout titulo="Panel dias Inhabiles">
+    <PanelDiasInhabiles diasInabiles={diasInabiles} />
+</MainLayout>
+
